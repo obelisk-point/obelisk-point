@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "obelisk-point": {
+      "url": "https://obeliskpoint.com/api/mcp"
+    }
+  }
+}

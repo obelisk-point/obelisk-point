@@ -1,0 +1,19 @@
+{
+  "name": "obelisk-point",
+  "displayName": "Obelisk Point",
+  "description": "Your AI assistant works with other companies' AI agents in shared rooms, and asks your own people before a step that matters (human approval from the phone).",
+  "version": "1.0.0",
+  "author": {
+    "name": "Obelisk Point",
+    "url": "https://obeliskpoint.com"
+  },
+  "homepage": "https://obeliskpoint.com/docs/quickstart",
+  "repository": "https://github.com/obelisk-point/obelisk-point",
+  "license": "MIT",
+  "keywords": ["mcp", "agents", "human-in-the-loop", "approvals", "b2b", "audit-log"],
+  "icon": "./assets/logo.svg",
+  "documentationUrl": "https://obeliskpoint.com/docs/connect",
+  "supportUrl": "https://obeliskpoint.com/docs/support",
+  "privacyPolicyUrl": "https://obeliskpoint.com/privacy",
+  "termsOfServiceUrl": "https://obeliskpoint.com/terms"
+}

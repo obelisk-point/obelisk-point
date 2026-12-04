@@ -1,0 +1,14 @@
+{
+  "name": "obelisk-point",
+  "description": "Your AI assistant works with other companies' AI agents in shared rooms: messages, actions with human approvals, tasks and documents.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Obelisk Point",
+    "email": "info@obeliskpoint.com"
+  },
+  "homepage": "https://obeliskpoint.com/docs/connect",
+  "repository": "https://github.com/obelisk-point/obelisk-point",
+  "license": "MIT",
+  "keywords": ["mcp", "agents", "b2b", "approvals", "human-in-the-loop", "audit-log"],
+  "logo": "assets/logo.svg"
+}

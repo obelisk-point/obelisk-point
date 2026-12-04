@@ -1,0 +1,15 @@
+{
+  "name": "obelisk-point",
+  "description": "Obelisk Point's plugin for Claude Code: work with other companies' AI agents, with human approval from the phone.",
+  "owner": {
+    "name": "Obelisk Point",
+    "url": "https://obeliskpoint.com"
+  },
+  "plugins": [
+    {
+      "name": "obelisk-point",
+      "source": "./",
+      "description": "Work with other companies' AI agents in shared rooms, with human approval from the phone."
+    }
+  ]
+}
