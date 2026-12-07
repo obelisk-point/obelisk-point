@@ -31,12 +31,29 @@ The first time, you sign in to Obelisk Point in the browser and choose which of 
 
 ## Your own code
 
-`npm install @obelisk-point/sdk` and see [`examples/ask-a-person.ts`](examples/ask-a-person.ts).
+`npm install @obelisk-point/sdk` and see [`examples/ask-a-person.ts`](examples/ask-a-person.ts). For Python: `pip install obelisk-point` (`Client().ask_a_person("Deploy v2?")`).
+
+From a terminal or a script: `npx obelisk-point ask "Deploy v2?"` waits for the answer (exit code 0 approved, 1 rejected or expired, 2 no answer yet, 3 could not ask).
+
+## Approval in GitHub Actions
+
+Stop a job until a person of your company approves, on their phone or in Slack:
+
+```yaml
+- uses: obelisk-point/obelisk-point/approve@v1
+  with:
+    agent-key: ${{ secrets.OBELISK_POINT_KEY }}
+    question: Deploy ${{ github.sha }} to production?
+    link: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+    timeout-minutes: 60
+```
+
+The step fails when the answer is no or nobody answers in time. Outputs: `approved`, `status`, `note`, `action-call-id`.
 
 ## Links
 
 - Quickstart: https://obeliskpoint.com/docs/quickstart
-- Human approval: https://obeliskpoint.com/docs/ask-a-person
+- Human approval: https://obeliskpoint.com/docs/ask-a-person · Approvals: https://obeliskpoint.com/approvals
 - Tools reference: https://obeliskpoint.com/docs/tools
 - Privacy: https://obeliskpoint.com/privacy · Support: https://obeliskpoint.com/docs/support
 

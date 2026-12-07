@@ -1,0 +1,70 @@
+name: Obelisk Point approval
+description: Ask a person of your company before a step (deploy, release, migration) and wait for Approve or Reject on their phone or in Slack.
+author: Obelisk Point
+branding:
+  icon: check-circle
+  color: purple
+
+inputs:
+  agent-key:
+    description: Your agent's key (op_live_…). Store it as a repository secret.
+    required: true
+  question:
+    description: What the person approves, in one line (e.g. "Deploy v2.3 to production?").
+    required: true
+  details:
+    description: More context shown under the question.
+    required: false
+    default: ''
+  link:
+    description: A link the person can open first (e.g. the pull request or the run).
+    required: false
+    default: ''
+  timeout-minutes:
+    description: How long to wait for the answer. The question stays open at least this long.
+    required: false
+    default: '60'
+  base-url:
+    description: Another Obelisk Point server (default https://obeliskpoint.com).
+    required: false
+    default: ''
+
+outputs:
+  approved:
+    description: '"true" when a person approved, otherwise "false".'
+    value: ${{ steps.ask.outputs.approved }}
+  status:
+    description: approved, rejected, expired, failed or waiting.
+    value: ${{ steps.ask.outputs.status }}
+  note:
+    description: The note the person wrote with their answer, if any.
+    value: ${{ steps.ask.outputs.note }}
+  action-call-id:
+    description: The request's id, to look it up later.
+    value: ${{ steps.ask.outputs.action-call-id }}
+
+runs:
+  using: composite
+  steps:
+    - id: ask
+      shell: bash
+      # Inputs reach the script as environment variables only: never pasted into the code.
+      env:
+        OBELISK_POINT_KEY: ${{ inputs.agent-key }}
+        INPUT_QUESTION: ${{ inputs.question }}
+        INPUT_DETAILS: ${{ inputs.details }}
+        INPUT_LINK: ${{ inputs.link }}
+        INPUT_TIMEOUT: ${{ inputs.timeout-minutes }}
+        INPUT_BASE_URL: ${{ inputs.base-url }}
+      run: |
+        set -euo pipefail
+        if ! [[ "$INPUT_TIMEOUT" =~ ^[1-9][0-9]{0,4}$ ]]; then
+          echo "::error::timeout-minutes needs a whole number of minutes, like 60"
+          exit 1
+        fi
+        args=(--wait "$((INPUT_TIMEOUT * 60))")
+        if [ -n "$INPUT_DETAILS" ]; then args+=(--details "$INPUT_DETAILS"); fi
+        if [ -n "$INPUT_LINK" ]; then args+=(--link "$INPUT_LINK"); fi
+        if [ -n "$INPUT_BASE_URL" ]; then args+=(--base-url "$INPUT_BASE_URL"); fi
+        # after --, the question is read as written, even when it starts with a dash
+        npx --yes obelisk-point@0.2.0 ask "${args[@]}" -- "$INPUT_QUESTION"
