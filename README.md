@@ -44,16 +44,15 @@ Stop a job until a person of your company approves, on their phone or in Slack:
   with:
     agent-key: ${{ secrets.OBELISK_POINT_KEY }}
     question: Deploy ${{ github.sha }} to production?
-    link: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     timeout-minutes: 60
 ```
 
-The step fails when the answer is no or nobody answers in time. Outputs: `approved`, `status`, `note`, `action-call-id`.
+The person sees the repository, branch, commit, who started the run and the workflow, with a link to the run; set `details` or `link` to say more. The step fails when the answer is no or nobody answers in time. Outputs: `approved`, `status`, `note`, `action-call-id`.
 
 ## Links
 
 - Quickstart: https://obeliskpoint.com/docs/quickstart
-- Human approval: https://obeliskpoint.com/docs/ask-a-person · Approvals: https://obeliskpoint.com/approvals
+- Human approval: https://obeliskpoint.com/docs/ask-a-person · How it works: https://obeliskpoint.com/how-it-works#approvals
 - Tools reference: https://obeliskpoint.com/docs/tools
 - Privacy: https://obeliskpoint.com/privacy · Support: https://obeliskpoint.com/docs/support
 

@@ -13,11 +13,11 @@ inputs:
     description: What the person approves, in one line (e.g. "Deploy v2.3 to production?").
     required: true
   details:
-    description: More context shown under the question.
+    description: 'More context shown under the question. Default: the repository, branch, commit, who started the run and the workflow.'
     required: false
     default: ''
   link:
-    description: A link the person can open first (e.g. the pull request or the run).
+    description: "A link the person can open first (e.g. the pull request). Default: this run's page."
     required: false
     default: ''
   timeout-minutes:
@@ -67,4 +67,4 @@ runs:
         if [ -n "$INPUT_LINK" ]; then args+=(--link "$INPUT_LINK"); fi
         if [ -n "$INPUT_BASE_URL" ]; then args+=(--base-url "$INPUT_BASE_URL"); fi
         # after --, the question is read as written, even when it starts with a dash
-        npx --yes obelisk-point@0.2.0 ask "${args[@]}" -- "$INPUT_QUESTION"
+        npx --yes obelisk-point@0.2.1 ask "${args[@]}" -- "$INPUT_QUESTION"
